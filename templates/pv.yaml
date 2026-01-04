@@ -12,3 +12,4 @@ spec:
     - ReadWriteOnce
   hostPath:
     path: "/data/sonarqube-data"
+    type: DirectoryOrCreate

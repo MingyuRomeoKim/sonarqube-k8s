@@ -20,7 +20,7 @@ sonarqube:
   # Monitoring Passcode (Required)
   # This is used for Liveness/Readiness probes.
   # Change this value for production environments.
-  monitoringPasscode: "test-mingyu!2"
+  monitoringPasscode: "Aksen12!"
 
 
   # Ingress Configuration
@@ -44,7 +44,19 @@ sonarqube:
     accessMode: ReadWriteOnce
     size: 20Gi
     existingClaim: sonarqube-pvc
-    storageClass: "manual" 
+    storageClass: "manual"
+
+  extraInitContainers:
+    - name: init-extensions-perms
+      image: busybox:latest
+      command: ["sh", "-c", "chown -R 1000:1000 /opt/sonarqube/extensions"]
+      volumeMounts:
+        - mountPath: /opt/sonarqube/extensions
+          name: sonarqube
+          subPath: extensions
+      securityContext:
+        runAsUser: 0
+        privileged: true 
 
   # Database Configuration
   # By default, this chart installs a PostgreSQL database.
