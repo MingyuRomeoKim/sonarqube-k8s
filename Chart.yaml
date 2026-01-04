@@ -1,0 +1,10 @@
+apiVersion: v2
+name: sonarqube-k8s
+description: A Helm wrapper chart for SonarQube Community Edition
+type: application
+version: 0.1.0
+appVersion: "2025.6.1"
+dependencies:
+  - name: sonarqube
+    version: "2025.6.1"
+    repository: "https://SonarSource.github.io/helm-chart-sonarqube"

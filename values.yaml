@@ -1,0 +1,77 @@
+# Wrapper Chart Configuration for SonarQube Community Edition
+
+# Official SonarQube Chart Configuration
+# Ref: https://github.com/SonarSource/helm-chart-sonarqube/blob/master/charts/sonarqube/values.yaml
+sonarqube:
+  # Community Edition Configuration
+  community:
+    enabled: true
+
+  # Leave edition empty when using community.enabled=true
+  edition: ""
+
+  # Service Configuration
+  service:
+    type: ClusterIP
+    externalPort: 9000
+    internalPort: 9000
+    # nodePort: 32000 # Uncomment and set if type is NodePort
+
+  # Monitoring Passcode (Required)
+  # This is used for Liveness/Readiness probes.
+  # Change this value for production environments.
+  monitoringPasscode: "test-mingyu!2"
+
+
+  # Ingress Configuration
+  ingress:
+    enabled: false
+    ingressClassName: nginx
+    hosts:
+      - name: sonarqube.local
+        path: /
+    annotations: {}
+      # kubernetes.io/ingress.class: nginx
+      # cert-manager.io/cluster-issuer: letsencrypt-prod
+    tls: []
+    #  - secretName: sonarqube-tls
+    #    hosts:
+    #      - sonarqube.local
+
+  # Persistence Configuration
+  persistence:
+    enabled: true
+    accessMode: ReadWriteOnce
+    size: 20Gi
+    # storageClass: "-" 
+
+  # Database Configuration
+  # By default, this chart installs a PostgreSQL database.
+  # For production, it is recommended to use an external database.
+  postgresql:
+    enabled: true
+    persistence:
+      enabled: true
+      size: 20Gi
+    # postgresqlUsername: sonarUser
+    # postgresqlPassword: sonarPass
+    # postgresqlDatabase: sonarDB
+
+  # External Database Configuration (if postgresql.enabled is false)
+  # jdbcOverwrite:
+  #   enable: false
+  #   jdbcUrl: "jdbc:postgresql://db.example.com:5432/sonar"
+  #   jdbcUsername: "sonarUser"
+  #   jdbcPassword: "sonarPass"
+
+  # Resources (Adjust based on your cluster capacity)
+  resources:
+    limits:
+      cpu: 2
+      memory: 4Gi
+    requests:
+      cpu: 500m
+      memory: 2Gi
+      
+  # JVM Options
+  # jvmOpts: "-Xmx2g -Xms2g -XX:+HeapDumpOnOutOfMemoryError"

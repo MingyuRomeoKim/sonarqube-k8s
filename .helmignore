@@ -1,0 +1,23 @@
+# Patterns to ignore when packaging Helm charts.
+# lines matching one of these patterns will be ignored.
+# roughly converts to regex.
+.DS_Store
+# Common VCS dirs
+.git/
+.gitignore
+.bzr/
+.bzrignore
+.hg/
+.hgignore
+.svn/
+# Common backup files
+*.swp
+*.bak
+*.tmp
+*.orig
+*~
+# Various IDEs
+.project
+.idea/
+*.tmproj
+.vscode/
