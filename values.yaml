@@ -43,7 +43,8 @@ sonarqube:
     enabled: true
     accessMode: ReadWriteOnce
     size: 20Gi
-    # storageClass: "-" 
+    existingClaim: sonarqube-pvc
+    storageClass: "manual" 
 
   # Database Configuration
   # By default, this chart installs a PostgreSQL database.

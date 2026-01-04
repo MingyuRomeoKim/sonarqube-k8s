@@ -48,6 +48,23 @@ helm install sonarqube . \
   --set sonarqube.ingress.hosts[0].path=/
 ```
 
+## Persistent Volume Configuration
+
+이 차트는 SonarQube 데이터 영속성을 위해 로컬 `PersistentVolume` (PV) 및 `PersistentVolumeClaim` (PVC)을 포함하고 있습니다.
+
+- **PV 파일**: `templates/pv.yaml`
+- **PVC 파일**: `templates/pvc.yaml`
+
+배포 시 자동으로 생성되지만, 수동으로 확인하거나 적용해야 할 경우 다음 명령어를 사용하십시오:
+
+```bash
+# PV 및 PVC 상태 확인
+kubectl get pv sonarqube-pv
+kubectl get pvc sonarqube-pvc
+```
+
+데이터는 기본적으로 노드의 `/data/sonarqube-data` 경로에 저장됩니다 (`hostPath`).
+
 ## 설정 값 (Values)
 
 | Parameter | Description | Default |
