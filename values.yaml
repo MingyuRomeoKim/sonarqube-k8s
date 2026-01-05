@@ -12,10 +12,10 @@ sonarqube:
 
   # Service Configuration
   service:
-    type: ClusterIP
+    type: NodePort
     externalPort: 9000
     internalPort: 9000
-    # nodePort: 32000 # Uncomment and set if type is NodePort
+    nodePort: 31160 # Uncomment and set if type is NodePort
 
   # Monitoring Passcode (Required)
   # This is used for Liveness/Readiness probes.

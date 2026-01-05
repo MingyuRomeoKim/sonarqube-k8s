@@ -31,9 +31,9 @@ helm install sonarqube . \
   --namespace sonarqube \
   --create-namespace \
   --set sonarqube.service.type=NodePort \
-  --set sonarqube.service.nodePort=32000
+  --set sonarqube.service.nodePort=31160
 ```
-배포 후 `http://<NodeIP>:32000`으로 접속 가능합니다. (기본 계정: `admin` / `admin`)
+배포 후 `http://<NodeIP>:31160`으로 접속 가능합니다. (기본 계정: `admin` / `admin`)
 
 ### 4. 배포 (Ingress 사용)
 Ingress Controller가 설치된 환경에서 도메인으로 접속하려면 Ingress를 활성화하세요.
